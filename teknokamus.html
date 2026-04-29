@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TeknoKamus - Glosarium Teknologi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f0f5;display:flex;justify-content:center;min-height:100vh;padding:20px 0}
+.phone{width:100%;max-width:430px;background:#f2f2f7;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18);min-height:90vh;display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:12px;font-weight:600;color:#1c1c1e;background:#fff}
+.header{background:#fff;padding:12px 16px 0;border-bottom:1px solid #e5e5ea}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#5856d6,#af52de);display:flex;align-items:center;justify-content:center;font-size:17px}
+.app-name{font-size:17px;font-weight:700;color:#1c1c1e}
+.app-sub{font-size:11px;color:#8e8e93;margin-top:1px}
+.search-wrap{display:flex;align-items:center;gap:8px;background:#f2f2f7;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.search-wrap input{border:none;background:transparent;outline:none;font-size:15px;color:#1c1c1e;width:100%;font-family:inherit}
+.search-wrap input::placeholder{color:#8e8e93}
+.si{font-size:15px;color:#8e8e93}
+.cx{font-size:13px;color:#8e8e93;cursor:pointer;padding:2px 5px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;border:none;white-space:nowrap;transition:all .15s;background:#e5e5ea;color:#3c3c43}
+.chip.on{background:#5856d6;color:#fff}
+.cbar{font-size:12px;color:#8e8e93;padding:6px 16px;background:#f2f2f7;border-bottom:1px solid #e5e5ea}
+.cbar b{color:#1c1c1e}
+.body{flex:1;overflow-y:auto;background:#f2f2f7}
+.body::-webkit-scrollbar{width:4px}
+.body::-webkit-scrollbar-thumb{background:#c7c7cc;border-radius:2px}
+.alpha-lbl{font-size:12px;font-weight:600;color:#8e8e93;padding:10px 16px 4px;background:#f2f2f7;letter-spacing:.05em}
+.section-cards{background:#fff;border-radius:14px;margin:0 12px 8px;overflow:hidden;border:1px solid #e5e5ea}
+.entry{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;border-bottom:1px solid #f2f2f7;transition:background .1s}
+.entry:last-child{border-bottom:none}
+.entry:active{background:#f2f2f7}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.emain{flex:1;min-width:0}
+.eterm{font-size:14px;font-weight:600;color:#1c1c1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eprev{font-size:12px;color:#8e8e93;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.ebadge{font-size:10px;padding:3px 8px;border-radius:999px;flex-shrink:0;font-weight:600}
+.earr{font-size:14px;color:#c7c7cc;flex-shrink:0}
+.nores{text-align:center;padding:3rem 1rem;color:#8e8e93}
+.nores-icon{font-size:40px;display:block;margin-bottom:.75rem}
+.overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:100}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-height:80%;overflow-y:auto;padding-bottom:20px}
+.sheet-handle{width:36px;height:5px;background:#d1d1d6;border-radius:3px;margin:10px auto 0}
+.sheet-head{padding:14px 16px 10px;border-bottom:1px solid #f2f2f7;position:relative}
+.sheet-close{position:absolute;right:14px;top:14px;font-size:13px;color:#8e8e93;cursor:pointer;background:#f2f2f7;border:none;padding:5px 10px;border-radius:8px;font-family:inherit}
+.sheet-term{font-size:20px;font-weight:700;color:#1c1c1e;margin-top:4px}
+.sheet-cat{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:6px}
+.sheet-body{padding:14px 16px 10px}
+.sheet-def{font-size:14px;color:#1c1c1e;line-height:1.65;margin-bottom:14px}
+.sheet-ex-lbl{font-size:11px;font-weight:700;color:#8e8e93;margin-bottom:6px;letter-spacing:.04em}
+.sheet-ex{font-size:13px;color:#3c3c43;background:#f2f2f7;border-radius:0 10px 10px 0;padding:10px 12px;line-height:1.55;border-left:3px solid #5856d6}
+.fav-btn{width:calc(100% - 32px);margin:12px 16px 0;padding:11px;border-radius:12px;border:1px solid #e5e5ea;background:#fff;color:#3c3c43;font-size:14px;cursor:pointer;font-weight:500;font-family:inherit;transition:background .15s}
+.fav-btn:hover{background:#f2f2f7}
+.fav-btn.active{color:#5856d6;border-color:#5856d6;background:#f0efff}
+.bottom{background:#fff;border-top:1px solid #e5e5ea;padding:8px 0 16px;display:flex;justify-content:space-around;flex-shrink:0}
+.bbt{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;font-weight:500;color:#8e8e93;border:none;background:transparent;padding:4px 14px;font-family:inherit}
+.bbt.on{color:#5856d6}
+.bbt-icon{font-size:22px}
+mark{background:#ede9ff;color:#5856d6;border-radius:3px;padding:0 2px}
+@media(max-width:480px){body{padding:0}.phone{border-radius:0;min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>🔋 100%</span></div>
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo">📖</div>
+      <div><div class="app-name">TeknoKamus</div><div class="app-sub">250+ Istilah Komputer & Teknologi</div></div>
+    </div>
+    <div class="search-wrap">
+      <span class="si">🔍</span>
+      <input id="q" type="text" placeholder="Cari istilah..." oninput="render()">
+      <span class="cx" onclick="document.getElementById('q').value='';render()">✕</span>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="cbar" id="cbar"></div>
+  <div class="body" id="body"></div>
+  <div id="overlay"></div>
+  <div class="bottom">
+    <button class="bbt on" id="bb-list" onclick="setView('list')"><span class="bbt-icon">📋</span>Daftar</button>
+    <button class="bbt" id="bb-rand" onclick="doRandom()"><span class="bbt-icon">🎲</span>Acak</button>
+    <button class="bbt" id="bb-fav" onclick="setView('fav')"><span class="bbt-icon">⭐</span>Favorit</button>
+  </div>
+</div>
+
+<script>
+const CC={
+  "Umum":["#ede9ff","#3d0e99","#7c6af5"],
+  "Internet":["#e8f4fd","#0a4d8c","#2f9de8"],
+  "Software":["#e8f8f1","#0a5c35","#1aab6d"],
+  "Keamanan":["#fdecea","#8c1a1a","#e63939"],
+  "Data":["#fef6e8","#7a3d00","#e8920a"],
+  "AI":["#fde8f4","#7a1a55","#d43d9e"],
+  "Jaringan":["#edfae8","#1a5c0a","#3aab1a"],
+  "Web":["#fef0e8","#7a2d00","#e8620a"],
+  "Mobile":["#f0f0f0","#3c3c43","#8e8e93"],
+};
+
+const D=[
+  {t:"Algoritma",c:"Umum",d:"Urutan langkah-langkah logis untuk menyelesaikan masalah tertentu secara sistematis.",e:"Google Maps menggunakan algoritma untuk mencari rute terpendek menuju tujuanmu."},
+  {t:"Antarmuka",c:"Umum",d:"Titik interaksi antara pengguna dan sistem komputer, bisa visual (GUI) atau teks (CLI).",e:"Desain antarmuka WhatsApp yang simpel membuat jutaan orang mudah menggunakannya."},
+  {t:"Aplikasi",c:"Software",d:"Program perangkat lunak yang dirancang menjalankan fungsi tertentu bagi pengguna.",e:"Instagram, TikTok, dan Gojek adalah contoh aplikasi mobile sehari-hari."},
+  {t:"Arsitektur Software",c:"Software",d:"Struktur tingkat tinggi sistem perangkat lunak yang mendefinisikan komponen dan hubungannya.",e:"Netflix menggunakan arsitektur microservices agar setiap fitur bisa dikembangkan independen."},
+  {t:"Autentikasi",c:"Keamanan",d:"Proses verifikasi identitas pengguna sebelum diberikan akses ke sistem.",e:"Memasukkan username dan password saat login Instagram adalah proses autentikasi."},
+  {t:"Autorisasi",c:"Keamanan",d:"Penentuan hak akses yang dimiliki pengguna setelah berhasil autentikasi.",e:"Admin bisa edit semua konten, pengguna biasa hanya bisa melihat — ini perbedaan autorisasi."},
+  {t:"Backup",c:"Umum",d:"Proses menyalin data penting ke lokasi lain sebagai cadangan jika data asli rusak.",e:"iCloud otomatis backup foto iPhone setiap malam selama terhubung WiFi."},
+  {t:"Bandwidth",c:"Jaringan",d:"Kapasitas maksimal data yang bisa ditransfer jaringan dalam satuan waktu tertentu.",e:"Bandwidth 100 Mbps berarti bisa transfer maksimal 100 megabit data per detik."},
+  {t:"Basis Data",c:"Data",d:"Kumpulan data terstruktur yang disimpan elektronik dan bisa diakses serta dikelola dengan mudah.",e:"Tokopedia menyimpan data jutaan produk dan transaksi di database mereka."},
+  {t:"Beta",c:"Software",d:"Versi perangkat lunak hampir selesai tapi masih dalam tahap pengujian sebelum rilis resmi.",e:"Google sering merilis fitur baru dalam versi beta untuk feedback dari pengguna terpilih."},
+  {t:"Big Data",c:"Data",d:"Kumpulan data sangat besar dan beragam yang tidak bisa diproses dengan alat tradisional.",e:"Twitter memproses ratusan juta tweet setiap hari — ini contoh nyata big data."},
+  {t:"Biometrik",c:"Keamanan",d:"Metode autentikasi menggunakan karakteristik fisik unik seperti sidik jari atau wajah.",e:"Face ID di iPhone dan sensor sidik jari di Android adalah autentikasi biometrik."},
+  {t:"Blockchain",c:"Data",d:"Teknologi penyimpanan data dalam rantai blok terdesentralisasi yang transparan dan sulit dimanipulasi.",e:"Bitcoin menggunakan blockchain untuk mencatat semua transaksi secara aman tanpa bank."},
+  {t:"Bluetooth",c:"Mobile",d:"Teknologi komunikasi nirkabel jarak pendek untuk menghubungkan perangkat dalam radius ~10 meter.",e:"Earphone wireless dan smartwatch terhubung ke HP-mu menggunakan Bluetooth."},
+  {t:"Boolean",c:"Software",d:"Tipe data dengan dua nilai: benar (true) atau salah (false). Dasar logika pemrograman.",e:"Tombol on/off lampu bekerja seperti boolean — hanya ada nyala atau mati."},
+  {t:"Boot",c:"Umum",d:"Proses menyalakan komputer dari kondisi mati hingga sistem operasi siap digunakan.",e:"Menekan tombol power laptop dan menunggu Windows muncul adalah proses booting."},
+  {t:"Bot",c:"Software",d:"Program yang menjalankan tugas otomatis di internet atau sistem secara berulang.",e:"Bot Telegram bisa otomatis kirim notifikasi harga saham ke grup setiap pagi."},
+  {t:"Browser",c:"Internet",d:"Perangkat lunak untuk mengakses dan menampilkan halaman web dari internet.",e:"Chrome, Firefox, Safari, dan Edge adalah browser paling populer di dunia."},
+  {t:"Bug",c:"Software",d:"Kesalahan dalam kode program yang menyebabkan perangkat lunak tidak berjalan sesuai harapan.",e:"Bug pada aplikasi ojol pernah menyebabkan harga perjalanan muncul sebagai nol rupiah."},
+  {t:"Cache",c:"Umum",d:"Penyimpanan sementara berkecepatan tinggi yang menyimpan data sering diakses agar lebih cepat diambil.",e:"Browser simpan gambar website di cache sehingga saat dibuka lagi lebih cepat tampil."},
+  {t:"CDN",c:"Web",d:"Content Delivery Network — jaringan server tersebar yang mempercepat pengiriman konten ke pengguna.",e:"CDN membuat video YouTube diakses dari server terdekat, bukan dari server utama di Amerika."},
+  {t:"Chatbot",c:"AI",d:"Program yang mensimulasikan percakapan dengan manusia melalui teks atau suara.",e:"Customer service Shopee yang merespons dalam hitungan detik adalah chatbot berbasis AI."},
+  {t:"CI/CD",c:"Software",d:"Continuous Integration/Deployment — otomasi pengujian dan rilis kode secara terus-menerus.",e:"Dengan CI/CD, kode baru langsung diuji otomatis dan dirilis jika lolos semua tes."},
+  {t:"CLI",c:"Software",d:"Command Line Interface — antarmuka berbasis teks untuk berinteraksi dengan sistem.",e:"Terminal di Mac atau Command Prompt di Windows adalah contoh CLI untuk developer."},
+  {t:"Cloud Computing",c:"Internet",d:"Layanan komputasi melalui internet tanpa perlu infrastruktur fisik sendiri.",e:"Google Drive, Netflix, dan Zoom adalah layanan cloud yang kamu gunakan sehari-hari."},
+  {t:"Compiler",c:"Software",d:"Program yang menerjemahkan kode sumber bahasa tingkat tinggi menjadi kode mesin.",e:"Klik 'Build' di aplikasi coding mengaktifkan compiler mengubah kode menjadi program."},
+  {t:"Computer Vision",c:"AI",d:"Bidang AI yang memungkinkan komputer mengenali dan memproses gambar seperti manusia.",e:"Pengenalan wajah di foto Google dan filter AR di Instagram menggunakan computer vision."},
+  {t:"Container",c:"Software",d:"Unit yang mengemas kode dan semua dependensinya agar aplikasi berjalan konsisten di mana saja.",e:"Docker adalah platform container paling populer untuk menyederhanakan deployment."},
+  {t:"Cookies",c:"Internet",d:"File kecil yang disimpan browser untuk mengingat preferensi, login, dan aktivitas browsing.",e:"Situs toko online ingat item di keranjangmu meski browser ditutup berkat cookies."},
+  {t:"Crash",c:"Software",d:"Kondisi di mana program tiba-tiba berhenti bekerja akibat kesalahan kritis.",e:"Game yang crash saat seru-serunya biasanya disebabkan memory leak atau bug tak tertangkap."},
+  {t:"Cross-platform",c:"Software",d:"Perangkat lunak yang bisa berjalan di lebih dari satu sistem operasi atau platform.",e:"Flutter memungkinkan developer membuat aplikasi Android, iOS, dan web dari satu kode."},
+  {t:"Cryptocurrency",c:"Data",d:"Mata uang digital yang menggunakan kriptografi dan beroperasi pada blockchain terdesentralisasi.",e:"Bitcoin, Ethereum, dan Dogecoin adalah cryptocurrency dengan nilai tukar sangat fluktuatif."},
+  {t:"CSS",c:"Web",d:"Cascading Style Sheets — bahasa yang mengatur tampilan visual halaman web.",e:"CSS yang membuat tombol berwarna, teks berukuran besar, dan gambar beranimasi di website."},
+  {t:"Dark Mode",c:"Mobile",d:"Mode tampilan dengan latar gelap untuk mengurangi kelelahan mata di tempat kurang cahaya.",e:"Instagram dan Twitter menawarkan dark mode yang nyaman digunakan malam hari."},
+  {t:"Dark Web",c:"Internet",d:"Bagian tersembunyi internet yang tidak terindeks mesin pencari dan butuh software khusus.",e:"Dark web dipakai juga jurnalis di negara otoriter untuk berkomunikasi aman."},
+  {t:"Dashboard",c:"Software",d:"Tampilan visual yang menyajikan informasi penting secara ringkas dalam satu layar.",e:"Dashboard Google Analytics menampilkan pengunjung, traffic, dan perilaku pengguna website."},
+  {t:"Data Center",c:"Internet",d:"Fasilitas fisik yang menampung ribuan server untuk memproses dan menyimpan data.",e:"Meta punya data center raksasa di berbagai negara agar Instagram tetap online 24/7."},
+  {t:"Data Lake",c:"Data",d:"Repositori penyimpanan data besar dalam format mentah sampai diperlukan untuk analisis.",e:"Perusahaan besar simpan log aktivitas pengguna di data lake untuk dianalisis kapanpun."},
+  {t:"Data Mining",c:"Data",d:"Proses mengekstrak pola dan pengetahuan tersembunyi dari kumpulan data besar.",e:"Spotify pakai data mining untuk analisis kebiasaan mendengarkan dan rekomendasikan lagu."},
+  {t:"Data Warehouse",c:"Data",d:"Sistem penyimpanan data terstruktur yang dioptimalkan untuk analisis dan pelaporan bisnis.",e:"Perusahaan ritel pakai data warehouse untuk analisis tren penjualan dari jutaan transaksi."},
+  {t:"DDoS",c:"Keamanan",d:"Serangan yang membanjiri server dengan traffic dari ribuan sumber hingga tidak bisa melayani pengguna.",e:"Serangan DDoS pada platform game bisa membuat jutaan pemain tidak bisa login."},
+  {t:"Debug",c:"Software",d:"Proses menemukan, menganalisis, dan memperbaiki bug dalam kode program.",e:"Programmer berjam-jam debug untuk cari tahu mengapa fitur pembayaran di aplikasi tidak berfungsi."},
+  {t:"Deep Learning",c:"AI",d:"Subset machine learning dengan neural network berlapis sangat banyak untuk belajar dari data.",e:"Deep learning memungkinkan AI kenali wajahmu di foto dengan akurasi mendekati manusia."},
+  {t:"Default",c:"Umum",d:"Nilai atau pengaturan awal yang digunakan sistem jika pengguna tidak mengubahnya.",e:"Bahasa default aplikasi baru adalah Inggris, tapi bisa diubah ke Bahasa Indonesia."},
+  {t:"Deployment",c:"Software",d:"Proses merilis dan mengaktifkan aplikasi agar bisa diakses pengguna.",e:"Ketika developer merilis update Gojek ke Play Store, itulah proses deployment."},
+  {t:"Desktop",c:"Umum",d:"Tampilan layar utama komputer sebagai ruang kerja virtual, atau komputer yang tidak portable.",e:"File dan shortcut di desktop Windows muncul langsung di layar saat komputer menyala."},
+  {t:"DevOps",c:"Software",d:"Pendekatan menggabungkan pengembangan software (Dev) dan operasional IT (Ops).",e:"Amazon menerapkan DevOps agar bisa merilis fitur baru ratusan kali sehari."},
+  {t:"Digital Signature",c:"Keamanan",d:"Tanda tangan elektronik berbasis kriptografi untuk membuktikan keaslian dokumen digital.",e:"Kontrak PDF bisa ditandatangani sah menggunakan tanda tangan digital tanpa perlu cetak."},
+  {t:"DNS",c:"Jaringan",d:"Domain Name System — sistem yang menerjemahkan nama domain menjadi IP Address.",e:"DNS seperti buku telepon internet: kamu ingat nama (google.com), DNS tahu nomornya."},
+  {t:"Docker",c:"Software",d:"Platform open source untuk membuat dan menjalankan aplikasi dalam container terisolasi.",e:"Developer pakai Docker agar aplikasi yang lancar di laptop juga mulus di server produksi."},
+  {t:"Domain",c:"Internet",d:"Nama unik yang mengidentifikasi sebuah website di internet seperti google.com.",e:"Nama domain singkat dan mudah diingat seperti 'grab.com' sangat berharga di bisnis digital."},
+  {t:"Download",c:"Internet",d:"Proses memindahkan data dari server atau internet ke perangkat lokal pengguna.",e:"Download film 2GB lewat WiFi 50 Mbps butuh sekitar 5-6 menit."},
+  {t:"Downtime",c:"Software",d:"Periode waktu di mana sistem atau layanan tidak bisa diakses atau tidak berfungsi.",e:"Saat Tokopedia downtime, jutaan pengguna tidak bisa belanja dan penjual kehilangan omset."},
+  {t:"Drag & Drop",c:"Umum",d:"Interaksi memindahkan elemen dengan menekan, menyeret, dan melepasnya di tempat baru.",e:"Mengatur ulang ikon di layar HP dengan tekan lama lalu geser adalah drag & drop."},
+  {t:"Driver",c:"Umum",d:"Perangkat lunak yang memungkinkan OS berkomunikasi dan mengontrol hardware tertentu.",e:"Install printer baru perlu driver agar Windows bisa mengirim dokumen ke printer tersebut."},
+  {t:"E-commerce",c:"Internet",d:"Kegiatan jual beli barang dan jasa secara elektronik melalui internet.",e:"Tokopedia, Shopee, dan Lazada adalah platform e-commerce terbesar di Indonesia."},
+  {t:"Edge Computing",c:"Internet",d:"Model komputasi yang memproses data di dekat sumbernya daripada mengirim ke cloud pusat.",e:"Kamera CCTV pintar yang deteksi gerakan secara lokal tanpa internet pakai edge computing."},
+  {t:"Ekosistem",c:"Software",d:"Jaringan produk, layanan, dan pengguna yang saling terhubung di sekitar sebuah platform.",e:"Ekosistem Apple mencakup iPhone, Mac, iPad, Apple Watch, App Store yang saling terintegrasi."},
+  {t:"Emulator",c:"Software",d:"Program yang memungkinkan satu sistem meniru perilaku sistem lain.",e:"Developer Android pakai emulator untuk uji aplikasi di berbagai ukuran HP virtual."},
+  {t:"Enkripsi",c:"Keamanan",d:"Proses mengubah data menjadi format tidak terbaca tanpa kunci khusus.",e:"Transfer uang via m-banking dienkripsi agar tidak bisa dicuri hacker di tengah jalan."},
+  {t:"End-to-end Encryption",c:"Keamanan",d:"Enkripsi di mana hanya pengirim dan penerima yang bisa membaca pesan.",e:"WhatsApp dan Signal pakai E2E encryption sehingga pesanmu aman dari penyadapan."},
+  {t:"Environment Variable",c:"Software",d:"Variabel dikonfigurasi di sistem operasi yang bisa diakses aplikasi untuk pengaturan.",e:"Password database disimpan sebagai environment variable agar tidak termuat di kode."},
+  {t:"Error 404",c:"Web",d:"Kode HTTP yang menandakan halaman yang dicari tidak ditemukan di server.",e:"Saat buka link yang sudah dihapus, browser tampilkan halaman Error 404 Not Found."},
+  {t:"Error Handling",c:"Software",d:"Mekanisme program untuk mendeteksi dan merespons kondisi kesalahan.",e:"Aplikasi perbankan baik menampilkan 'Koneksi gagal' alih-alih langsung crash."},
+  {t:"Executable",c:"Software",d:"File berisi instruksi yang bisa langsung dijalankan OS tanpa perlu diterjemahkan dulu.",e:"File .exe di Windows adalah executable yang langsung bisa dijalankan dengan double-click."},
+  {t:"File Extension",c:"Umum",d:"Bagian akhir nama file setelah titik yang menunjukkan jenis format file tersebut.",e:".jpg untuk gambar, .mp4 untuk video, .pdf untuk dokumen — semuanya file extension."},
+  {t:"Fingerprint",c:"Mobile",d:"Autentikasi biometrik menggunakan pola unik sidik jari untuk membuka kunci perangkat.",e:"Sensor sidik jari di HP Android untuk buka kunci dan konfirmasi pembayaran."},
+  {t:"Firewall",c:"Keamanan",d:"Sistem keamanan yang memantau dan mengontrol lalu lintas jaringan berdasarkan aturan.",e:"Windows Defender Firewall memblokir koneksi mencurigakan yang masuk ke komputermu."},
+  {t:"Firmware",c:"Umum",d:"Perangkat lunak permanen yang tertanam di chip hardware dan mengontrol perangkat keras.",e:"BIOS di motherboard adalah firmware yang mengontrol booting sebelum OS dimuat."},
+  {t:"Flash Sale",c:"Internet",d:"Penawaran diskon besar dalam waktu sangat singkat, seringkali hanya beberapa jam.",e:"Flash sale Shopee 12.12 bisa bikin server crash karena jutaan orang login bersamaan."},
+  {t:"Flutter",c:"Mobile",d:"Framework Google untuk membangun aplikasi mobile, web, dan desktop dari satu kode Dart.",e:"Aplikasi Gojek menggunakan Flutter untuk kembangkan iOS dan Android sekaligus."},
+  {t:"Folder",c:"Umum",d:"Wadah digital untuk mengorganisasi dan mengelompokkan file di sistem operasi.",e:"Folder per mata pelajaran di laptop membuat file tugasmu lebih mudah ditemukan."},
+  {t:"Forum",c:"Internet",d:"Platform diskusi online di mana pengguna bisa bertanya dan berdiskusi dalam thread.",e:"Kaskus, Reddit, dan forum KBBI adalah contoh forum online berbagai topik."},
+  {t:"Framework",c:"Software",d:"Kerangka kerja berisi alat dan konvensi yang memudahkan pengembangan aplikasi.",e:"React, Laravel, dan Flutter adalah framework yang mempercepat kerja developer."},
+  {t:"Frontend",c:"Web",d:"Bagian aplikasi yang berinteraksi langsung dengan pengguna — tampilan yang terlihat.",e:"Tombol, warna, animasi, dan tata letak yang terlihat di Tokopedia adalah frontend."},
+  {t:"FTP",c:"Internet",d:"File Transfer Protocol — protokol untuk mentransfer file antara client dan server.",e:"Web developer pakai FTP untuk unggah file website dari komputer ke hosting server."},
+  {t:"Full Stack",c:"Web",d:"Developer yang mampu mengerjakan frontend maupun backend dari sebuah aplikasi.",e:"Developer full stack bisa buat website dari tampilan hingga server dan database sendiri."},
+  {t:"Fungsi",c:"Software",d:"Blok kode yang bisa dipanggil berulang untuk menjalankan tugas tertentu.",e:"Fungsi 'hitungOngkir()' dipanggil setiap kali pengguna mengubah alamat pengiriman."},
+  {t:"Generative AI",c:"AI",d:"AI yang bisa menghasilkan konten baru seperti teks, gambar, musik berdasarkan pola dari data.",e:"ChatGPT, Midjourney, dan DALL-E adalah generative AI yang merevolusi cara kita berkreasi."},
+  {t:"GIF",c:"Internet",d:"Graphics Interchange Format — gambar animasi pendek berulang tanpa suara.",e:"GIF reaksi lucu di Twitter dan WhatsApp sudah jadi bahasa universal media sosial."},
+  {t:"Git",c:"Software",d:"Sistem kontrol versi yang memungkinkan banyak developer bekerja pada proyek yang sama.",e:"Developer seluruh dunia pakai Git dan GitHub untuk kolaborasi membuat software open source."},
+  {t:"GPS",c:"Mobile",d:"Global Positioning System — sistem navigasi satelit yang menentukan posisi geografis perangkat.",e:"Gojek dan Google Maps pakai GPS untuk lacak lokasi kamu dan driver secara real-time."},
+  {t:"GUI",c:"Software",d:"Graphical User Interface — antarmuka visual dengan ikon, tombol, dan menu.",e:"Windows dan macOS adalah OS dengan GUI yang mudah digunakan semua orang."},
+  {t:"Hacker",c:"Keamanan",d:"Seseorang berkeahlian tinggi di komputer. White hat membantu keamanan, black hat meretas sistem.",e:"Bug bounty hunter adalah hacker white hat yang dibayar perusahaan untuk temukan celah keamanan."},
+  {t:"Hallucination",c:"AI",d:"Fenomena di mana AI menghasilkan informasi yang terkesan meyakinkan tapi faktanya salah.",e:"AI yang yakin menyebut nama buku yang tidak pernah ada adalah contoh hallucination."},
+  {t:"Haptic Feedback",c:"Mobile",d:"Getaran halus pada perangkat mobile sebagai respons fisik saat berinteraksi dengan layar.",e:"Getaran singkat saat tap keyboard virtual iPhone adalah haptic feedback yang meningkatkan UX."},
+  {t:"Hash",c:"Keamanan",d:"Fungsi matematika yang mengubah data apapun menjadi string panjang tetap yang tidak bisa dibalik.",e:"Password yang kamu buat tidak disimpan apa adanya di website, melainkan dalam bentuk hash."},
+  {t:"Header",c:"Web",d:"Bagian atas halaman web berisi navigasi, logo, atau metadata penting.",e:"Header website biasanya berisi logo, menu navigasi, dan tombol login di semua halaman."},
+  {t:"Hosting",c:"Internet",d:"Layanan yang menyediakan server untuk menyimpan file website agar bisa diakses dari internet.",e:"Niagahoster, Dewaweb, dan Hostinger adalah layanan hosting populer di Indonesia."},
+  {t:"Hotspot",c:"Jaringan",d:"Titik akses WiFi yang memungkinkan perangkat terhubung ke internet.",e:"Saat laptop tidak ada WiFi, kamu bisa pakai hotspot dari HP untuk tetap online."},
+  {t:"HTML",c:"Web",d:"HyperText Markup Language — bahasa markup standar untuk membuat struktur halaman web.",e:"Setiap halaman website yang kamu buka dibangun dengan HTML sebagai fondasi dasarnya."},
+  {t:"HTTP",c:"Internet",d:"Protokol komunikasi yang digunakan browser dan server untuk bertukar data web.",e:"URL dengan 'https://' berarti koneksi aman dan terenkripsi — aman untuk transaksi."},
+  {t:"Hyperlink",c:"Web",d:"Teks atau gambar yang bisa diklik untuk berpindah ke halaman atau sumber daya lain.",e:"Teks berwarna biru bergaris bawah di website yang bisa diklik adalah hyperlink klasik."},
+  {t:"IDE",c:"Software",d:"Integrated Development Environment — aplikasi lengkap untuk menulis, uji, dan debug kode.",e:"VS Code, IntelliJ, dan Xcode adalah IDE populer yang digunakan programmer profesional."},
+  {t:"Input",c:"Umum",d:"Data atau instruksi yang diberikan pengguna ke program untuk diproses.",e:"Teks yang kamu ketik di kolom pencarian Google adalah input untuk sistemnya."},
+  {t:"Instance",c:"Software",d:"Satu salinan yang berjalan dari sebuah program atau server pada satu waktu.",e:"Kamu bisa buka dua instance Chrome sekaligus untuk mengerjakan tugas berbeda."},
+  {t:"Internet of Things",c:"Internet",d:"Konsep menghubungkan perangkat fisik sehari-hari ke internet agar bisa dikendalikan jarak jauh.",e:"Kulkas pintar yang bisa dipantau lewat HP dan lampu via Google Home adalah IoT."},
+  {t:"IP Address",c:"Jaringan",d:"Alamat unik berupa angka yang diberikan ke setiap perangkat dalam jaringan komputer.",e:"Saat browsing, server website melihat IP Address-mu untuk tahu harus kirim data ke mana."},
+  {t:"Jaringan",c:"Jaringan",d:"Kumpulan perangkat komputer yang saling terhubung untuk berbagi data dan sumber daya.",e:"Printer di kantor yang bisa diakses dari komputer mana saja adalah jaringan lokal."},
+  {t:"Java",c:"Software",d:"Bahasa pemrograman berorientasi objek dengan prinsip 'write once, run anywhere'.",e:"Android awalnya dibangun dengan Java, dan banyak sistem perusahaan besar masih pakai Java."},
+  {t:"JavaScript",c:"Web",d:"Bahasa pemrograman yang membuat halaman web interaktif dan dinamis.",e:"Slider otomatis, form validasi, dan konten berubah tanpa reload dibuat dengan JavaScript."},
+  {t:"JSON",c:"Data",d:"JavaScript Object Notation — format pertukaran data ringan yang mudah dibaca manusia dan mesin.",e:"Saat aplikasi cuaca ambil data dari server, hasilnya dikirim dalam format JSON."},
+  {t:"Kernel",c:"Software",d:"Inti sistem operasi yang mengelola sumber daya hardware dan menjadi jembatan ke software.",e:"Linux kernel adalah jantung Android — artinya HP Android-mu sebenarnya menjalankan Linux."},
+  {t:"Keyword",c:"Web",d:"Kata atau frasa kunci yang digunakan untuk mencari informasi di mesin pencari.",e:"Keyword yang tepat di Google membantumu menemukan informasi lebih akurat dan relevan."},
+  {t:"Kotlin",c:"Mobile",d:"Bahasa pemrograman modern yang menjadi pilihan utama Google untuk pengembangan Android.",e:"Google menjadikan Kotlin bahasa resmi Android sejak 2017 karena lebih ringkas dari Java."},
+  {t:"Lag",c:"Jaringan",d:"Keterlambatan respons yang terasa lambat antara tindakan pengguna dan respons sistem.",e:"Saat main Mobile Legends dan karakter bergerak telat meski sudah diperintah, itu lag."},
+  {t:"LAN",c:"Jaringan",d:"Local Area Network — jaringan yang menghubungkan perangkat dalam area terbatas seperti kantor.",e:"Komputer di warnet terhubung satu LAN sehingga bisa bermain game lokal tanpa internet."},
+  {t:"Latency",c:"Jaringan",d:"Waktu tunda yang dibutuhkan data berpindah dari satu titik ke titik lain, diukur dalam ms.",e:"Ping 20ms ke server game artinya koneksimu sangat bagus dan tidak akan ada lag."},
+  {t:"Library",c:"Software",d:"Kumpulan kode yang sudah ditulis dan bisa digunakan ulang untuk menyelesaikan tugas umum.",e:"Developer tidak perlu buat ulang fungsi matematika dari nol berkat library yang ada."},
+  {t:"Linux",c:"Software",d:"Sistem operasi open source berbasis Unix yang stabil dan aman, banyak digunakan di server.",e:"Server Google, Amazon, dan Facebook hampir semuanya menjalankan Linux, bukan Windows."},
+  {t:"LLM",c:"AI",d:"Large Language Model — model AI sangat besar yang dilatih pada data teks masif.",e:"GPT-4, Gemini, dan Claude adalah LLM dengan kemampuan mendekati pemahaman bahasa manusia."},
+  {t:"Log",c:"Software",d:"Catatan otomatis dari aktivitas atau kesalahan yang terjadi dalam sistem atau aplikasi.",e:"Saat aplikasi crash, log menyimpan detail apa yang terjadi sehingga developer bisa perbaiki."},
+  {t:"Login",c:"Umum",d:"Proses masuk ke sistem dengan memberikan kredensial seperti username dan password.",e:"Setiap pagi kamu login ke email atau medsos — proses verifikasi identitasmu di sistem."},
+  {t:"Loop",c:"Software",d:"Struktur dalam pemrograman yang mengulangi blok kode selama kondisi tertentu terpenuhi.",e:"Aplikasi musik pakai loop untuk terus putar lagu berikutnya sampai kamu tekan stop."},
+  {t:"Machine Learning",c:"AI",d:"Cabang AI di mana komputer belajar dari data tanpa diprogram eksplisit untuk setiap tugas.",e:"Algoritma rekomendasi YouTube tahu video yang ingin kamu tonton berkat machine learning."},
+  {t:"Malware",c:"Keamanan",d:"Perangkat lunak berbahaya yang dirancang merusak, mencuri data, atau akses sistem tanpa izin.",e:"Download aplikasi dari luar Play Store berisiko mengandung malware pencuri data."},
+  {t:"Memory Leak",c:"Software",d:"Kondisi program terus pakai memori tanpa melepaskannya, lama-lama sistem melambat.",e:"Browser yang dibiarkan terlalu lama terbuka bisa mengalami memory leak dan mulai lemot."},
+  {t:"Metadata",c:"Data",d:"Data yang mendeskripsikan data lain — foto punya metadata berupa tanggal, lokasi, kamera.",e:"Foto yang kamu post di medsos mengandung metadata koordinat GPS yang ungkap lokasimu."},
+  {t:"Microservices",c:"Software",d:"Arsitektur perangkat lunak dari layanan-layanan kecil yang berjalan mandiri dan berkomunikasi via API.",e:"Spotify pisahkan fitur pencarian, rekomendasi, dan streaming jadi microservices berbeda."},
+  {t:"Middleware",c:"Software",d:"Perangkat lunak di antara OS dan aplikasi yang menyediakan layanan umum sebagai jembatan.",e:"Middleware mengelola autentikasi dan logging saat aplikasi mobile berkomunikasi dengan database."},
+  {t:"Mobile App",c:"Mobile",d:"Aplikasi yang dirancang khusus untuk perangkat mobile seperti smartphone dan tablet.",e:"Lebih dari 5 juta aplikasi mobile tersedia di App Store dan Play Store."},
+  {t:"Multitasking",c:"Umum",d:"Kemampuan sistem untuk menjalankan beberapa program atau tugas secara bersamaan.",e:"HP modern bisa putar Spotify sambil chatting WhatsApp dan browsing Chrome sekaligus."},
+  {t:"Natural Language Processing",c:"AI",d:"Cabang AI yang memungkinkan komputer memahami dan menghasilkan bahasa manusia.",e:"Google Translate, Siri, dan asisten virtual pakai NLP untuk pahami ucapan manusia."},
+  {t:"Neural Network",c:"AI",d:"Model komputasi terinspirasi otak manusia, berisi node saling terhubung yang belajar dari data.",e:"Neural network digunakan TikTok untuk pahami konten video dan rekomendasikan yang sesuai."},
+  {t:"Notifikasi",c:"Mobile",d:"Pesan atau alert yang dikirim aplikasi untuk memberi tahu pengguna tentang suatu kejadian.",e:"Notifikasi WhatsApp dan promo Shopee muncul di layar meski aplikasinya tidak dibuka."},
+  {t:"Objek",c:"Software",d:"Unit pemrograman yang menggabungkan data (atribut) dan perilaku (metode) dalam satu kesatuan.",e:"'Produk' di aplikasi toko online adalah objek dengan atribut nama, harga, stok, dan metode beli."},
+  {t:"Open Source",c:"Software",d:"Perangkat lunak yang kode sumbernya tersedia bebas untuk dilihat, dimodifikasi, dan dibagikan.",e:"Linux, Android, WordPress, dan VLC adalah contoh software open source populer."},
+  {t:"Optimasi",c:"Software",d:"Proses memperbaiki kode atau sistem agar bekerja lebih efisien dan cepat.",e:"Setelah optimasi, loading halaman website bisa dari 8 detik menjadi hanya 1,5 detik."},
+  {t:"OS",c:"Software",d:"Operating System — perangkat lunak inti yang mengelola semua sumber daya komputer.",e:"Windows, macOS, Linux, Android, dan iOS adalah sistem operasi paling populer di dunia."},
+  {t:"Output",c:"Umum",d:"Hasil yang dihasilkan program setelah memproses input.",e:"Hasil pencarian yang ditampilkan Google setelah kamu tekan Enter adalah output sistemnya."},
+  {t:"Package Manager",c:"Software",d:"Alat yang mengotomasi instalasi, pembaruan, dan penghapusan paket perangkat lunak.",e:"npm untuk JS, pip untuk Python, dan apt untuk Linux adalah package manager populer."},
+  {t:"Password",c:"Keamanan",d:"Rangkaian karakter rahasia untuk memverifikasi identitas pengguna saat mengakses akun.",e:"Password kuat mengandung huruf besar-kecil, angka, dan simbol minimal 12 karakter."},
+  {t:"Patch",c:"Software",d:"Pembaruan kecil yang khusus dirilis untuk memperbaiki bug atau celah keamanan tertentu.",e:"Microsoft rutin rilis patch keamanan setiap Patch Tuesday untuk tutup celah dari hacker."},
+  {t:"Payload",c:"Data",d:"Data utama yang dibawa dalam transmisi atau permintaan jaringan, tanpa header tambahan.",e:"Saat submit formulir login, payload-nya adalah username dan password yang dikirim ke server."},
+  {t:"Performa",c:"Umum",d:"Ukuran seberapa baik dan cepat sistem atau aplikasi bekerja dalam memproses tugas.",e:"Performa website buruk bisa sebabkan pengguna tinggalkan halaman sebelum konten termuat."},
+  {t:"Phishing",c:"Keamanan",d:"Penipuan siber di mana penyerang berpura-pura sebagai entitas terpercaya untuk curi data.",e:"Email palsu mengatasnamakan bank yang minta klik link 'verifikasi akun' adalah phishing."},
+  {t:"Ping",c:"Jaringan",d:"Perintah untuk mengukur waktu perjalanan data dari perangkat ke server dan kembali.",e:"Ping 10ms ke server game artinya koneksi sangat bagus dan tidak akan lag berarti."},
+  {t:"Platform",c:"Software",d:"Lingkungan perangkat keras atau lunak tempat aplikasi dikembangkan dan dijalankan.",e:"iOS dan Android adalah dua platform mobile utama penentu cara developer buat aplikasi."},
+  {t:"Plugin",c:"Software",d:"Komponen tambahan yang bisa dipasang di program utama untuk menambah fungsionalitas.",e:"AdBlock adalah plugin browser yang memblokir iklan di halaman web yang dikunjungi."},
+  {t:"Pop-up",c:"Web",d:"Jendela atau elemen yang tiba-tiba muncul di atas konten utama, berisi iklan atau formulir.",e:"Pop-up promo yang muncul saat pertama buka website belanja sering tawarkan diskon."},
+  {t:"Port",c:"Jaringan",d:"Titik komunikasi virtual yang memungkinkan komputer menjalankan beberapa layanan sekaligus.",e:"Web server berjalan di port 80 (HTTP) atau 443 (HTTPS), email di port 25."},
+  {t:"Privasi Data",c:"Keamanan",d:"Prinsip dan praktik yang mengatur bagaimana data pribadi dikumpulkan, disimpan, dan dilindungi.",e:"GDPR di Eropa dan UU PDP di Indonesia atur kewajiban perusahaan lindungi privasi data."},
+  {t:"Prompt",c:"AI",d:"Instruksi atau pertanyaan yang diberikan pengguna kepada AI untuk menghasilkan output.",e:"'Buatkan puisi tentang hujan gaya Chairil Anwar' adalah contoh prompt untuk AI generatif."},
+  {t:"Protokol",c:"Jaringan",d:"Seperangkat aturan standar yang mengatur bagaimana data dikomunikasikan antar perangkat.",e:"TCP/IP, HTTP, FTP, SSH adalah protokol yang menjadi fondasi komunikasi di internet."},
+  {t:"Push Notification",c:"Mobile",d:"Pesan yang dikirim server ke aplikasi di perangkat pengguna tanpa perlu membuka aplikasinya.",e:"Notifikasi 'Pesananmu dalam perjalanan' dari Gojek adalah contoh push notification."},
+  {t:"Python",c:"Software",d:"Bahasa pemrograman mudah dipelajari, banyak digunakan untuk AI, data science, dan web.",e:"Instagram, Pinterest, dan banyak sistem AI terkenal dibangun menggunakan Python."},
+  {t:"Query",c:"Data",d:"Permintaan atau instruksi yang dikirim ke database untuk mengambil atau memanipulasi data.",e:"Saat cari produk di Tokopedia, di balik layar ada query ke database untuk cari yang cocok."},
+  {t:"RAM",c:"Umum",d:"Random Access Memory — memori sementara yang menyimpan program dan data yang sedang aktif.",e:"HP dengan RAM 12GB bisa jalankan banyak aplikasi sekaligus tanpa lemot."},
+  {t:"Ransomware",c:"Keamanan",d:"Malware yang enkripsi file korban dan minta pembayaran agar file bisa diakses kembali.",e:"Serangan ransomware WannaCry 2017 melumpuhkan rumah sakit dan perusahaan besar dunia."},
+  {t:"Rate Limiting",c:"Web",d:"Mekanisme yang batasi jumlah permintaan yang bisa dilakukan dalam periode waktu tertentu.",e:"API Twitter batasi 300 request per 15 menit agar satu pengguna tidak banjiri server."},
+  {t:"React Native",c:"Mobile",d:"Framework JavaScript untuk membangun aplikasi mobile native Android dan iOS dari satu kode.",e:"Facebook, Instagram, dan Shopify menggunakan React Native untuk aplikasi mobile mereka."},
+  {t:"Real-time",c:"Software",d:"Sistem yang memproses data dan memberikan respons hampir seketika tanpa penundaan berarti.",e:"Chat di WhatsApp dan live streaming YouTube adalah sistem yang bekerja real-time."},
+  {t:"Refactoring",c:"Software",d:"Merestrukturisasi kode yang ada tanpa mengubah perilaku eksternal, untuk tingkatkan kualitas.",e:"Developer refactoring kode lama yang berantakan agar lebih mudah dipahami dan dikembangkan."},
+  {t:"Regression",c:"Software",d:"Bug baru yang muncul di fitur yang sebelumnya berfungsi normal, biasanya setelah ada perubahan.",e:"Setelah update besar, fitur checkout yang tadinya lancar tiba-tiba error — itu regression bug."},
+  {t:"Repository",c:"Software",d:"Lokasi penyimpanan terpusat untuk semua file kode dan riwayat perubahan proyek.",e:"GitHub adalah platform repository terbesar di mana jutaan developer simpan dan berbagi kode."},
+  {t:"Resolusi",c:"Mobile",d:"Jumlah piksel yang membentuk tampilan layar, dinyatakan sebagai lebar × tinggi piksel.",e:"Layar iPhone 15 Pro Max dengan resolusi 2796 × 1290 piksel menghasilkan gambar sangat tajam."},
+  {t:"Responsif",c:"Web",d:"Kemampuan tampilan website otomatis menyesuaikan diri dengan berbagai ukuran layar.",e:"Website yang terlihat bagus di laptop maupun HP adalah contoh desain responsif yang baik."},
+  {t:"REST API",c:"Web",d:"Gaya arsitektur API yang menggunakan HTTP dan prinsip sederhana untuk komunikasi antar sistem.",e:"Hampir semua aplikasi mobile pakai REST API untuk ambil dan kirim data ke server backend."},
+  {t:"Root",c:"Mobile",d:"Proses mendapatkan akses penuh ke sistem operasi Android untuk modifikasi mendalam.",e:"HP yang di-root bisa hapus aplikasi bawaan yang tidak bisa dihapus secara normal."},
+  {t:"Router",c:"Jaringan",d:"Perangkat yang mengarahkan paket data antar jaringan, menghubungkan LAN ke internet.",e:"Router WiFi di rumah adalah gerbang yang hubungkan semua perangkat ke internet."},
+  {t:"Runtime",c:"Software",d:"Lingkungan di mana program dieksekusi, termasuk semua library yang dibutuhkan.",e:"Node.js adalah runtime JavaScript yang memungkinkan JS berjalan di server, bukan hanya browser."},
+  {t:"SaaS",c:"Internet",d:"Software as a Service — software diakses via internet tanpa perlu diinstal di perangkat.",e:"Google Docs, Zoom, Canva, dan Slack adalah contoh SaaS populer."},
+  {t:"Sandbox",c:"Software",d:"Lingkungan terisolasi untuk menjalankan program aman tanpa mempengaruhi sistem utama.",e:"Browser jalankan setiap tab dalam sandbox terpisah sehingga tab crash tidak ganggu yang lain."},
+  {t:"Screenshot",c:"Mobile",d:"Tangkapan layar yang menyimpan tampilan layar saat ini sebagai file gambar.",e:"Di iPhone, tekan tombol Power + Volume Up bersamaan untuk mengambil screenshot."},
+  {t:"SDK",c:"Software",d:"Software Development Kit — kumpulan alat dan library untuk pengembangan di platform tertentu.",e:"Android SDK menyediakan semua alat yang dibutuhkan developer untuk buat aplikasi Android."},
+  {t:"SEO",c:"Web",d:"Search Engine Optimization — optimasi website agar muncul lebih tinggi di hasil pencarian.",e:"Website dengan SEO baik bisa muncul di halaman pertama Google tanpa bayar iklan."},
+  {t:"Server",c:"Internet",d:"Komputer yang menyediakan layanan, data, atau sumber daya kepada komputer lain melalui jaringan.",e:"Server Google melayani miliaran pencarian setiap hari dari pengguna seluruh dunia."},
+  {t:"Session",c:"Web",d:"Periode interaksi pengguna dengan website dari login hingga logout atau timeout.",e:"Tidak aktif 5 menit di internet banking membuat session otomatis berakhir demi keamanan."},
+  {t:"Shortcut",c:"Umum",d:"Kombinasi tombol yang memungkinkan eksekusi perintah secara cepat tanpa melalui menu.",e:"Ctrl+C untuk copy dan Ctrl+V untuk paste adalah shortcut paling sering digunakan."},
+  {t:"Sinkronisasi",c:"Software",d:"Proses memastikan data di berbagai perangkat tetap konsisten dan terkini satu sama lain.",e:"Foto di iPhone langsung tersinkronisasi ke iCloud dan bisa dilihat di iPad atau Mac."},
+  {t:"Sitemap",c:"Web",d:"File berisi daftar semua URL di website, membantu mesin pencari memahami struktur situs.",e:"Dengan sitemap XML, Google lebih mudah menemukan dan mengindeks semua halaman website-mu."},
+  {t:"Skalabilitas",c:"Software",d:"Kemampuan sistem menangani peningkatan beban kerja dengan menambah sumber daya.",e:"Twitter harus skalabilitas tinggi karena traffic melonjak ekstrem saat peristiwa besar terjadi."},
+  {t:"Smartphone",c:"Mobile",d:"Telepon genggam canggih dengan sistem operasi, komputasi, dan konektivitas internet.",e:"Lebih dari 6 miliar orang di dunia memiliki smartphone — perangkat teknologi paling merata."},
+  {t:"Social Media",c:"Internet",d:"Platform digital untuk membuat, berbagi konten, dan berinteraksi satu sama lain.",e:"Instagram, TikTok, Twitter/X, dan Facebook adalah platform medsos dengan miliaran pengguna."},
+  {t:"Software",c:"Software",d:"Kumpulan instruksi atau program yang memberitahu komputer apa yang harus dilakukan.",e:"Microsoft Office, Photoshop, dan Spotify adalah software yang digunakan sehari-hari."},
+  {t:"Source Code",c:"Software",d:"Teks yang ditulis programmer dalam bahasa pemrograman sebagai instruksi bagi komputer.",e:"Kode yang programmer tulis di VSCode dengan Python atau JavaScript adalah source code."},
+  {t:"Spam",c:"Internet",d:"Pesan tidak diinginkan yang dikirim massal tanpa persetujuan penerima.",e:"Filter spam Gmail otomatis saring ribuan email tidak diinginkan sebelum sampai di inbox."},
+  {t:"SQL",c:"Data",d:"Structured Query Language — bahasa standar untuk berkomunikasi dengan database relasional.",e:"SELECT, INSERT, UPDATE, DELETE adalah perintah SQL dasar untuk kelola data."},
+  {t:"SSL",c:"Keamanan",d:"Secure Sockets Layer — protokol kriptografi yang mengamankan komunikasi browser dan server.",e:"Gembok di address bar browser tanda website pakai SSL dan koneksinya aman."},
+  {t:"SSD",c:"Umum",d:"Solid State Drive — penyimpanan modern dengan chip flash memory, jauh lebih cepat dari HDD.",e:"Laptop dengan SSD bisa booting Windows dalam 10 detik, HDD butuh 1-2 menit."},
+  {t:"Stack Overflow",c:"Software",d:"Platform tanya jawab terbesar untuk programmer yang menghadapi masalah teknis.",e:"Hampir semua programmer pernah copy-paste solusi dari Stack Overflow saat menemui bug."},
+  {t:"Storage",c:"Umum",d:"Kapasitas penyimpanan data jangka panjang di perangkat, berbeda dari RAM yang sementara.",e:"iPhone 256GB bisa simpan ribuan foto, lagu, dan aplikasi tanpa sering hapus data."},
+  {t:"Streaming",c:"Internet",d:"Teknologi pengiriman konten multimedia langsung lewat internet tanpa unduh seluruh file.",e:"Menonton Netflix atau mendengarkan Spotify memanfaatkan teknologi streaming real-time."},
+  {t:"Subdomain",c:"Internet",d:"Bagian tambahan di depan domain utama untuk mengorganisasi bagian berbeda dari website.",e:"mail.google.com dan drive.google.com adalah subdomain dari domain utama google.com."},
+  {t:"Subscribe",c:"Internet",d:"Tindakan mendaftar untuk menerima konten atau pembaruan dari platform secara berkala.",e:"Subscribe channel YouTube favoritmu agar tidak ketinggalan video terbaru mereka."},
+  {t:"Swift",c:"Mobile",d:"Bahasa pemrograman buatan Apple untuk aplikasi iOS, macOS, watchOS, dan tvOS.",e:"Aplikasi native iPhone dikembangkan dengan Swift agar performa optimal di perangkat Apple."},
+  {t:"Syntax",c:"Software",d:"Aturan tata bahasa pemrograman yang menentukan bagaimana kode harus ditulis.",e:"Lupa titik koma di JavaScript adalah kesalahan syntax yang mencegah program berjalan."},
+  {t:"Task Manager",c:"Software",d:"Alat OS untuk memantau dan mengelola proses dan penggunaan sumber daya yang berjalan.",e:"Komputer lemot? Buka Task Manager untuk lihat aplikasi mana yang paling banyak makan CPU."},
+  {t:"Template",c:"Software",d:"Format atau kerangka siap pakai sebagai dasar pembuatan dokumen atau kode baru.",e:"Tema WordPress adalah template yang bisa langsung dipakai tanpa desain dari nol."},
+  {t:"Testing",c:"Software",d:"Proses memverifikasi perangkat lunak bekerja sesuai harapan dan menemukan bug sebelum rilis.",e:"Sebelum update GoFood dirilis, tim QA testing ratusan skenario untuk pastikan tidak ada bug."},
+  {t:"Thread",c:"Software",d:"Unit eksekusi terkecil dalam proses yang memungkinkan program lakukan beberapa tugas sekaligus.",e:"Browser pakai banyak thread sehingga satu tab crash tidak pengaruhi tab lainnya."},
+  {t:"Timestamp",c:"Data",d:"Penanda waktu yang mencatat kapan suatu kejadian atau perubahan data terjadi.",e:"Setiap pesan WhatsApp punya timestamp yang tunjukkan jam dan tanggal persis saat terkirim."},
+  {t:"Token",c:"Keamanan",d:"Rangkaian karakter unik sebagai tanda autentikasi sementara untuk mengakses layanan atau API.",e:"Setelah login, aplikasi terima token dari server yang dipakai untuk buktikan identitas."},
+  {t:"Touch Screen",c:"Mobile",d:"Layar yang merespons sentuhan jari memungkinkan interaksi langsung tanpa keyboard fisik.",e:"Layar touchscreen di HP dan tablet merevolusi cara manusia berinteraksi dengan teknologi."},
+  {t:"Troubleshooting",c:"Umum",d:"Proses sistematis untuk mendiagnosis dan menyelesaikan masalah pada sistem komputer.",e:"WiFi tidak konek? Troubleshooting pertama adalah restart router dan cek pengaturan jaringan."},
+  {t:"UI",c:"Software",d:"User Interface — tampilan dan elemen visual yang memungkinkan pengguna berinteraksi dengan software.",e:"Desain UI TikTok yang intuitif — scroll bawah untuk video berikutnya — sangat mudah dipakai."},
+  {t:"Unix",c:"Software",d:"Sistem operasi multitasking yang dikembangkan 1969, menjadi fondasi banyak OS modern.",e:"macOS, iOS, Linux, dan Android semuanya terinspirasi atau diturunkan dari Unix."},
+  {t:"Update",c:"Software",d:"Pembaruan perangkat lunak yang hadirkan perbaikan bug, keamanan, atau fitur baru.",e:"Selalu update aplikasi dan OS ke versi terbaru untuk perlindungan keamanan terkini."},
+  {t:"Upload",c:"Internet",d:"Proses mengirim data atau file dari perangkat lokal ke server atau internet.",e:"Upload foto 50MB ke Google Photos via WiFi lebih cepat dibanding via data seluler 4G."},
+  {t:"URL",c:"Internet",d:"Uniform Resource Locator — alamat lengkap yang menunjukkan lokasi sumber daya di internet.",e:"https://www.google.com/search?q=cuaca adalah URL lengkap dengan protokol, domain, dan parameter."},
+  {t:"UX",c:"Software",d:"User Experience — pengalaman keseluruhan yang dirasakan pengguna saat berinteraksi dengan produk.",e:"UX buruk seperti checkout 10 langkah bisa buat pengguna tinggalkan keranjang belanja."},
+  {t:"Validasi",c:"Software",d:"Proses memeriksa apakah data yang dimasukkan sesuai format dan aturan yang ditentukan.",e:"Formulir yang menolak email tanpa '@' adalah validasi yang pastikan format benar."},
+  {t:"Variable",c:"Software",d:"Wadah dalam program yang menyimpan nilai yang bisa berubah selama program berjalan.",e:"'totalHarga' dalam kode kalkulator adalah variable yang nilainya berubah sesuai item yang ditambahkan."},
+  {t:"Version Control",c:"Software",d:"Sistem yang mencatat setiap perubahan pada kode dari waktu ke waktu.",e:"Git adalah sistem version control yang digunakan hampir semua developer profesional dunia."},
+  {t:"Virtualisasi",c:"Software",d:"Teknologi yang memungkinkan satu mesin fisik menjalankan beberapa mesin virtual sekaligus.",e:"Server cloud AWS pakai virtualisasi agar satu server fisik bisa layani ribuan pelanggan."},
+  {t:"Virtual Reality",c:"AI",d:"Teknologi yang menciptakan lingkungan simulasi 3D yang sepenuhnya imersif dengan headset.",e:"Meta Quest dan PlayStation VR membuat pemain seolah benar-benar berada di dalam game."},
+  {t:"Virus",c:"Keamanan",d:"Program jahat yang menggandakan diri dengan menyisipkan kode ke program lain.",e:"Virus komputer menyebar via flashdisk, email, atau download dari situs tidak terpercaya."},
+  {t:"VoIP",c:"Internet",d:"Voice over Internet Protocol — teknologi untuk melakukan panggilan suara melalui internet.",e:"WhatsApp Call, Zoom, dan Google Meet pakai VoIP sehingga kamu bisa telepon gratis ke mana saja."},
+  {t:"VPN",c:"Keamanan",d:"Virtual Private Network — koneksi terenkripsi yang menyembunyikan IP dan lokasi asli.",e:"Karyawan WFH pakai VPN untuk akses sistem internal kantor dengan aman dari rumah."},
+  {t:"Vulnerability",c:"Keamanan",d:"Celah keamanan dalam sistem yang bisa dieksploitasi oleh penyerang.",e:"Zero-day vulnerability adalah celah belum diketahui vendor sehingga belum ada patch untuk menutupnya."},
+  {t:"WAN",c:"Jaringan",d:"Wide Area Network — jaringan yang mencakup area geografis luas, bahkan lintas negara.",e:"Internet adalah contoh WAN terbesar di dunia yang menghubungkan miliaran perangkat."},
+  {t:"Wearable",c:"Mobile",d:"Perangkat teknologi yang dirancang untuk dikenakan di tubuh seperti smartwatch.",e:"Apple Watch bisa pantau detak jantung, oksigen darah, dan deteksi jika kamu terjatuh."},
+  {t:"Webinar",c:"Internet",d:"Seminar atau presentasi yang dilakukan secara online melalui platform video conference.",e:"Selama pandemi, ribuan seminar akademik beralih ke format webinar via Zoom."},
+  {t:"Webhook",c:"Web",d:"Mekanisme yang membuat aplikasi otomatis kirim data ke aplikasi lain saat suatu kejadian terjadi.",e:"Saat pembayaran berhasil di Midtrans, webhook otomatis beri tahu aplikasimu untuk proses pesanan."},
+  {t:"WebSocket",c:"Web",d:"Protokol komunikasi dua arah persisten antara browser dan server untuk data real-time.",e:"Live chat dan notifikasi real-time di website pakai WebSocket agar pesan muncul instan."},
+  {t:"Widget",c:"Mobile",d:"Elemen antarmuka kecil di layar utama perangkat yang memberi akses cepat ke fungsi aplikasi.",e:"Widget cuaca di layar HP menampilkan suhu terkini tanpa perlu buka aplikasinya."},
+  {t:"WiFi",c:"Jaringan",d:"Teknologi jaringan nirkabel yang memungkinkan perangkat terhubung ke internet via gelombang radio.",e:"WiFi 6 menawarkan kecepatan hingga 9.6 Gbps, jauh lebih cepat dari WiFi 5 sebelumnya."},
+  {t:"Wireframe",c:"Web",d:"Sketsa low-fidelity antarmuka yang tunjukkan struktur dan tata letak tanpa detail visual.",e:"Designer buat wireframe dulu sebelum desain final agar struktur halaman sudah disetujui."},
+  {t:"WYSIWYG",c:"Web",d:"What You See Is What You Get — editor yang tampilkan konten persis seperti hasil akhirnya.",e:"Editor WordPress dan Canva adalah contoh WYSIWYG di mana kamu langsung lihat hasil akhir."},
+  {t:"XML",c:"Data",d:"Extensible Markup Language — format markup untuk menyimpan dan mentransfer data.",e:"RSS feed berita yang kamu subscribe menggunakan XML untuk transfer judul dan isi artikel."},
+  {t:"XSS",c:"Keamanan",d:"Cross-Site Scripting — celah keamanan web yang izinkan penyerang sisipkan kode berbahaya ke halaman.",e:"Serangan XSS bisa curi cookie session pengguna dan ambil alih akun mereka."},
+  {t:"YAML",c:"Data",d:"Format serialisasi data yang mudah dibaca manusia, sering untuk file konfigurasi.",e:"File konfigurasi Docker Compose dan GitHub Actions menggunakan format YAML."},
+  {t:"Zero Trust",c:"Keamanan",d:"Model keamanan yang tidak percaya siapapun secara otomatis dan selalu memverifikasi akses.",e:"Google terapkan zero trust architecture di mana setiap akses internal selalu diverifikasi ulang."},
+  {t:"Zero-day",c:"Keamanan",d:"Celah keamanan yang belum diketahui vendor sehingga belum ada perbaikan yang tersedia.",e:"Hacker yang temukan zero-day bisa jual informasinya seharga jutaan dolar di pasar gelap."},
+  {t:"2FA",c:"Keamanan",d:"Two-Factor Authentication — membutuhkan dua bentuk verifikasi berbeda sebelum memberikan akses.",e:"Selain password, 2FA minta kode OTP dari SMS — membuat akun jauh lebih aman."},
+  {t:"Agile",c:"Software",d:"Metodologi pengembangan software yang menekankan iterasi cepat dan adaptasi perubahan.",e:"Tim startup pakai Agile dengan sprint 2 minggu agar produk bisa dirilis dan diuji lebih cepat."},
+  {t:"AI",c:"AI",d:"Artificial Intelligence — bidang ilmu komputer yang membuat mesin mampu meniru kecerdasan manusia.",e:"Face unlock, rekomendasi Netflix, dan asisten Siri semuanya menggunakan AI."},
+  {t:"API",c:"Web",d:"Application Programming Interface — antarmuka yang memungkinkan dua aplikasi berkomunikasi satu sama lain.",e:"Aplikasi cuaca pakai API dari BMKG untuk ambil data cuaca terkini yang ditampilkan ke kamu."},
+  {t:"API Gateway",c:"Web",d:"Server pintu masuk tunggal untuk semua permintaan klien ke berbagai layanan backend.",e:"API Gateway mengurus autentikasi dan routing sebelum teruskan request ke microservice yang tepat."},
+  {t:"APK",c:"Mobile",d:"Android Package Kit — format file instalasi untuk aplikasi Android, mirip .exe di Windows.",e:"Instal aplikasi dari APK di luar Play Store berisiko lebih besar terhadap malware."},
+  {t:"App Store",c:"Mobile",d:"Platform distribusi aplikasi resmi Apple untuk iOS, iPadOS, dan macOS.",e:"Apple tinjau setiap aplikasi sebelum muncul di App Store untuk pastikan kualitas dan keamanan."},
+  {t:"Augmented Reality",c:"AI",d:"Teknologi yang menambahkan elemen digital ke tampilan dunia nyata secara real-time.",e:"Filter wajah di Instagram dan Snapchat, serta 'coba kacamata' di website optik, pakai AR."},
+  {t:"Backend",c:"Web",d:"Bagian aplikasi yang bekerja di sisi server, mengelola logika bisnis dan database.",e:"Saat kamu klik 'Beli', backend yang proses stok, pembayaran, dan notifikasi ke penjual."},
+  {t:"Cookie Consent",c:"Web",d:"Izin yang diminta website sebelum menyimpan cookie, sesuai regulasi privasi data.",e:"Pop-up 'Accept Cookies' yang muncul saat buka website Eropa adalah implementasi GDPR."},
+  {t:"Cursor",c:"Umum",d:"Indikator visual di layar yang menunjukkan posisi mouse atau titik teks yang aktif.",e:"Kursor berubah jadi ikon tangan saat hover di atas link yang bisa diklik."},
+  {t:"Dark Web",c:"Internet",d:"Bagian tersembunyi internet yang hanya bisa diakses dengan software khusus seperti Tor.",e:"Dark web dipakai jurnalis dan aktivis di negara otoriter untuk berkomunikasi secara aman."},
+  {t:"DevOps",c:"Software",d:"Pendekatan yang gabungkan pengembangan software dan operasional IT untuk percepat rilis produk.",e:"Amazon terapkan DevOps agar bisa rilis fitur baru ratusan kali sehari."},
+  {t:"Dynamic Content",c:"Web",d:"Konten website yang berubah sesuai pengguna atau interaksi, berbeda dari konten statis.",e:"Feed Instagram yang berbeda untuk setiap pengguna adalah dynamic content yang dipersonalisasi AI."},
+  {t:"Fingerprint Scanner",c:"Mobile",d:"Sensor yang membaca pola sidik jari unik untuk autentikasi pengguna di perangkat mobile.",e:"Sensor sidik jari di sisi atau bawah layar HP Android untuk buka kunci dan konfirmasi bayar."},
+  {t:"Gamifikasi",c:"Software",d:"Penerapan elemen permainan seperti poin, badge, dan leaderboard dalam konteks non-game.",e:"Duolingo pakai gamifikasi dengan streak dan XP agar pengguna semangat belajar bahasa setiap hari."},
+  {t:"Git Branch",c:"Software",d:"Salinan terpisah dari kode proyek yang memungkinkan developer bekerja pada fitur baru tanpa ganggu kode utama.",e:"Developer buat branch baru untuk setiap fitur sehingga kode utama tetap stabil."},
+  {t:"Hackathon",c:"Software",d:"Event di mana developer, desainer, dan lainnya berkolaborasi intensif membangun solusi dalam waktu singkat.",e:"Google dan Facebook rutin adakan hackathon di mana peserta bikin aplikasi inovatif dalam 24-48 jam."},
+  {t:"Indexing",c:"Web",d:"Proses mesin pencari mengumpulkan dan menyimpan informasi dari halaman web untuk ditampilkan di hasil pencarian.",e:"Googlebot crawl dan index halaman website-mu agar muncul di hasil pencarian Google."},
+  {t:"Infinite Scroll",c:"Web",d:"Teknik di mana konten baru otomatis dimuat saat pengguna menggulir ke bawah halaman.",e:"Feed Instagram dan Twitter yang terus muncul konten baru saat di-scroll pakai infinite scroll."},
+  {t:"Jailbreak",c:"Mobile",d:"Proses melepas batasan software di iOS untuk menginstal aplikasi di luar App Store.",e:"iPhone yang di-jailbreak bisa instal tema dan tweak yang tidak tersedia di App Store resmi."},
+  {t:"Kubernetes",c:"Software",d:"Sistem open source untuk mengotomasi deployment, penskalaan, dan manajemen container.",e:"Perusahaan besar pakai Kubernetes untuk kelola ribuan container yang melayani jutaan pengguna."},
+  {t:"Landing Page",c:"Web",d:"Halaman web yang dirancang khusus untuk menerima kunjungan dari kampanye iklan atau link tertentu.",e:"Iklan produk yang diklik biasanya mengarah ke landing page dengan tawaran dan CTA yang jelas."},
+  {t:"Lazy Loading",c:"Web",d:"Teknik memuat konten hanya saat dibutuhkan, bukan semuanya sekaligus saat halaman dibuka.",e:"Website berita yang gambarnya baru muncul saat kamu scroll ke bawah menggunakan lazy loading."},
+  {t:"Merge",c:"Software",d:"Proses menggabungkan perubahan dari dua branch kode menjadi satu dalam version control.",e:"Setelah fitur selesai dikembangkan di branch terpisah, developer merge ke branch utama."},
+  {t:"Microprocessor",c:"Umum",d:"Chip kecil yang berisi seluruh unit pemrosesan komputer, otak dari perangkat elektronik modern.",e:"Chip Apple M3 adalah microprocessor yang sangat powerful untuk laptop dan desktop Mac terbaru."},
+  {t:"Mock-up",c:"Software",d:"Representasi visual statis dari desain produk yang menunjukkan tampilan tanpa fungsi nyata.",e:"Desainer buat mock-up aplikasi di Figma sebelum developer mulai coding agar ada gambaran jelas."},
+  {t:"Multi-factor Authentication",c:"Keamanan",d:"Metode keamanan yang memerlukan lebih dari dua bentuk verifikasi untuk mengakses akun.",e:"Login yang butuh password + OTP + sidik jari adalah multi-factor authentication tiga lapis."},
+  {t:"Native App",c:"Mobile",d:"Aplikasi yang dikembangkan khusus untuk satu platform tertentu menggunakan bahasa aslinya.",e:"Aplikasi iOS yang ditulis dengan Swift adalah native app yang performa-nya optimal di iPhone."},
+  {t:"No-code",c:"Software",d:"Platform yang memungkinkan pembuatan aplikasi tanpa menulis kode, hanya dengan drag & drop.",e:"Glide, Bubble, dan Webflow memungkinkan siapapun buat aplikasi canggih tanpa perlu coding."},
+  {t:"NFC",c:"Mobile",d:"Near Field Communication — teknologi komunikasi nirkabel sangat dekat (maks ~4cm) untuk transfer data cepat.",e:"Tap kartu e-money di mesin tol atau bayar QRIS via HP menggunakan teknologi NFC."},
+  {t:"Notification Badge",c:"Mobile",d:"Angka kecil yang muncul di ikon aplikasi menunjukkan jumlah notifikasi yang belum dibaca.",e:"Angka merah di ikon WhatsApp menunjukkan berapa pesan yang belum kamu baca."},
+  {t:"Object-Oriented Programming",c:"Software",d:"Paradigma pemrograman yang mengorganisasi kode ke dalam objek-objek yang memiliki data dan fungsi.",e:"Java, Python, dan C++ adalah bahasa yang mendukung OOP untuk membangun sistem yang terstruktur."},
+  {t:"Onboarding",c:"Software",d:"Proses pengenalan yang memandu pengguna baru untuk memahami dan mulai menggunakan produk.",e:"Layar tutorial yang muncul saat pertama buka aplikasi baru adalah proses onboarding."},
+  {t:"Open API",c:"Web",d:"API yang tersedia untuk publik dan bisa digunakan developer pihak ketiga untuk membangun layanan.",e:"Twitter dan Google Maps menyediakan Open API yang dipakai ribuan aplikasi pihak ketiga."},
+  {t:"Pagination",c:"Web",d:"Pembagian konten panjang menjadi beberapa halaman terpisah yang bisa dinavigasi.",e:"Hasil pencarian Google dibagi per halaman — itu adalah pagination agar tidak dimuat sekaligus."},
+  {t:"Peer-to-Peer",c:"Jaringan",d:"Model jaringan di mana setiap perangkat bisa berfungsi sebagai klien sekaligus server.",e:"BitTorrent dan beberapa fitur transfer file pakai P2P di mana file dibagi langsung antar pengguna."},
+  {t:"Play Store",c:"Mobile",d:"Platform distribusi aplikasi resmi Google untuk perangkat Android.",e:"Play Store menyediakan jutaan aplikasi yang bisa diunduh gratis atau berbayar ke HP Android."},
+  {t:"Progressive Web App",c:"Web",d:"Aplikasi web yang berperilaku seperti aplikasi native, bisa diinstal dan berjalan offline.",e:"Twitter Lite adalah PWA yang bisa diinstal ke layar utama HP dan bekerja meski sinyal lemah."},
+  {t:"Prototype",c:"Software",d:"Versi awal produk yang dibangun untuk menguji konsep dan mendapatkan feedback sebelum pengembangan penuh.",e:"Startup sering buat prototype sederhana untuk uji ide ke pengguna sebelum investasi besar."},
+  {t:"QR Code",c:"Mobile",d:"Kode dua dimensi yang bisa dipindai kamera untuk mengakses URL, informasi, atau data lainnya.",e:"QRIS, kode promo, dan menu digital restoran semuanya menggunakan QR Code untuk akses cepat."},
+  {t:"Redundancy",c:"Jaringan",d:"Duplikasi komponen kritis sistem agar jika satu gagal, yang lain bisa mengambil alih.",e:"Layanan penting seperti bank punya redundancy server agar tetap online meski ada komponen rusak."},
+  {t:"Refund",c:"Internet",d:"Pengembalian uang kepada pembeli karena produk tidak sesuai, cacat, atau pesanan dibatalkan.",e:"Fitur refund otomatis di Shopee mempercepat pengembalian dana ke dompet digital pembeli."},
+  {t:"Release",c:"Software",d:"Peluncuran versi baru perangkat lunak yang tersedia untuk pengguna umum.",e:"Apple mengumumkan release iOS 18 setiap tahun dengan berbagai fitur baru untuk iPhone."},
+  {t:"Remote Work",c:"Internet",d:"Model kerja di mana karyawan bekerja dari luar kantor memanfaatkan teknologi internet.",e:"Pandemi 2020 mempercepat adopsi remote work di seluruh dunia berkat tools seperti Zoom dan Slack."},
+  {t:"Responsiveness",c:"Web",d:"Seberapa cepat sistem atau website merespons interaksi pengguna.",e:"Website yang butuh 5 detik untuk merespons klik tombol memiliki responsiveness yang buruk."},
+  {t:"Rollback",c:"Software",d:"Proses mengembalikan sistem ke versi sebelumnya setelah update bermasalah.",e:"Developer melakukan rollback setelah update baru ternyata menyebabkan banyak pengguna error."},
+  {t:"Scalable",c:"Software",d:"Kemampuan sistem untuk tumbuh menangani beban yang lebih besar tanpa perubahan arsitektur besar.",e:"Aplikasi yang scalable bisa melayani 100 pengguna maupun 10 juta pengguna tanpa banyak perubahan."},
+  {t:"Screensaver",c:"Umum",d:"Tampilan animasi atau gambar yang muncul otomatis saat komputer tidak digunakan untuk sementara.",e:"Screensaver awalnya dibuat untuk mencegah burn-in layar monitor CRT yang ditampilkan lama."},
+  {t:"Search Algorithm",c:"Web",d:"Algoritma yang menentukan urutan dan relevansi hasil yang ditampilkan mesin pencari.",e:"Google menggunakan algoritma PageRank dan ratusan faktor lain untuk tentukan hasil pencarian terbaik."},
+  {t:"Server-Side Rendering",c:"Web",d:"Teknik di mana halaman web dirender di server sebelum dikirim ke browser pengguna.",e:"Website berita sering pakai SSR agar konten langsung tampil cepat tanpa loading JavaScript."},
+  {t:"Sitemap",c:"Web",d:"File daftar URL website yang membantu mesin pencari memahami struktur situs.",e:"Sitemap XML membantu Google lebih mudah temukan dan index semua halaman website-mu."},
+  {t:"Slow Loading",c:"Web",d:"Kondisi halaman web atau aplikasi yang butuh waktu lama untuk memuat kontennya.",e:"53% pengguna mobile akan tinggalkan website jika loading lebih dari 3 detik."},
+  {t:"Spam Filter",c:"Internet",d:"Alat otomatis yang mendeteksi dan memindahkan email tidak diinginkan dari inbox.",e:"Gmail menggunakan AI untuk spam filter yang bisa kenali dan blokir email penipuan dengan akurat."},
+  {t:"SSL Certificate",c:"Keamanan",d:"Sertifikat digital yang membuktikan identitas website dan mengaktifkan enkripsi HTTPS.",e:"Beli SSL certificate dari otoritas terpercaya agar website-mu tampilkan gembok aman di browser."},
+  {t:"Startup Mode",c:"Software",d:"Program atau layanan yang dikonfigurasi untuk otomatis berjalan saat sistem dinyalakan.",e:"Antivirus dan Dropbox diatur di startup mode agar langsung aktif begitu komputer menyala."},
+  {t:"State",c:"Software",d:"Kondisi atau data saat ini dari sebuah aplikasi atau komponen pada waktu tertentu.",e:"State keranjang belanja menyimpan semua produk yang sudah ditambahkan pengguna."},
+  {t:"Status Code",c:"Web",d:"Kode tiga digit yang dikirim server untuk memberitahu browser hasil dari sebuah permintaan.",e:"200 berarti sukses, 404 berarti tidak ditemukan, 500 berarti error di server."},
+  {t:"Subnet",c:"Jaringan",d:"Bagian lebih kecil dari jaringan IP yang membagi jaringan besar menjadi segmen kecil.",e:"Kantor besar bagi jaringannya ke subnet per lantai agar lebih terorganisir dan aman."},
+  {t:"Synchronous",c:"Software",d:"Operasi yang harus selesai sebelum operasi berikutnya bisa dimulai.",e:"Login sinkron harus tunggu server respons sebelum halaman bisa lanjut ke step berikutnya."},
+  {t:"Tab",c:"Browser",d:"Panel terpisah dalam browser yang memungkinkan membuka beberapa halaman web sekaligus.",e:"Membuka banyak tab Chrome sekaligus bisa memperlambat komputer karena makan banyak RAM."},
+  {t:"Terminal",c:"Software",d:"Antarmuka teks untuk berinteraksi langsung dengan sistem operasi menggunakan perintah.",e:"Developer Mac pakai Terminal untuk jalankan perintah Git, Node.js, dan berbagai alat lainnya."},
+  {t:"Toggle",c:"Software",d:"Elemen UI yang bisa diaktifkan atau dinonaktifkan, seperti saklar on/off.",e:"Toggle dark mode di pengaturan HP langsung mengubah tampilan semua aplikasi menjadi gelap."},
+  {t:"Token Authentication",c:"Keamanan",d:"Metode autentikasi yang menggunakan token digital sebagai bukti identitas pengguna.",e:"REST API modern biasanya pakai JWT (JSON Web Token) untuk verifikasi identitas setiap request."},
+  {t:"Trending",c:"Internet",d:"Topik, konten, atau tagar yang sedang sangat populer dan banyak dibicarakan dalam waktu singkat.",e:"Tagar yang trending di Twitter bisa berubah dalam hitungan jam sesuai peristiwa terkini."},
+  {t:"Two-factor Auth",c:"Keamanan",d:"Proses keamanan yang memerlukan dua metode verifikasi berbeda untuk mengakses akun.",e:"Akun Google yang dilindungi 2FA butuh password + kode OTP sehingga jauh lebih aman."},
+  {t:"UI Component",c:"Software",d:"Elemen antarmuka yang bisa digunakan ulang seperti tombol, form, modal, dan card.",e:"Design system seperti Material UI menyediakan ratusan UI component siap pakai untuk developer."},
+  {t:"Unsubscribe",c:"Internet",d:"Tindakan berhenti berlangganan dari layanan, newsletter, atau notifikasi tertentu.",e:"Klik 'Unsubscribe' di bagian bawah email newsletter untuk berhenti terima email promosi."},
+  {t:"User Story",c:"Software",d:"Deskripsi singkat fitur software dari sudut pandang pengguna untuk panduan pengembangan.",e:"'Sebagai pengguna, saya ingin reset password agar bisa masuk jika lupa' adalah user story."},
+  {t:"Versioning",c:"Software",d:"Sistem pemberian nomor versi pada perangkat lunak untuk melacak evolusi dan perubahan.",e:"Versi 2.0.1 menandakan: major version 2, minor 0, patch 1 — sistematis dan mudah dipahami."},
+  {t:"Video Conferencing",c:"Internet",d:"Teknologi yang memungkinkan pertemuan tatap muka secara virtual melalui video dan audio.",e:"Zoom, Google Meet, dan Microsoft Teams mendominasi pasar video conferencing pasca pandemi."},
+  {t:"Viral",c:"Internet",d:"Konten yang menyebar sangat cepat dan masif di internet melalui sharing pengguna.",e:"Video kucing lucu yang ditonton 100 juta kali dalam sehari adalah contoh konten yang viral."},
+  {t:"Virtualization",c:"Software",d:"Teknologi membuat versi virtual dari resource seperti server, storage, atau jaringan.",e:"VirtualBox memungkinkan kamu menjalankan Linux di dalam Windows tanpa perlu komputer terpisah."},
+  {t:"Voice Assistant",c:"AI",d:"AI yang bisa memahami perintah suara dan merespons atau menjalankan tugas yang diminta.",e:"Siri, Google Assistant, dan Alexa adalah voice assistant yang membantu tugas sehari-hari via suara."},
+  {t:"Waterfall",c:"Software",d:"Metodologi pengembangan software yang berurutan: analisis, desain, coding, testing, rilis.",e:"Proyek pemerintah dan kontrak besar sering pakai waterfall karena requirementnya sudah jelas di awal."},
+  {t:"Web App",c:"Web",d:"Aplikasi yang berjalan di browser web tanpa perlu diinstal, bisa diakses dari device apapun.",e:"Google Docs dan Canva adalah web app yang bisa langsung digunakan di browser tanpa instalasi."},
+  {t:"Web Scraping",c:"Web",d:"Teknik otomatis mengekstrak data dari halaman website menggunakan program.",e:"Developer gunakan web scraping untuk kumpulkan data harga dari berbagai toko online sekaligus."},
+  {t:"Whitelist",c:"Keamanan",d:"Daftar entitas yang secara eksplisit diizinkan mengakses sistem, menolak semua yang tidak terdaftar.",e:"Email dari domain perusahaanmu di-whitelist agar tidak masuk folder spam kantor."},
+  {t:"Workflow",c:"Software",d:"Urutan langkah terstruktur untuk menyelesaikan suatu tugas dari awal hingga akhir.",e:"Workflow CI/CD otomasi proses dari push kode hingga aplikasi ter-deploy ke server produksi."},
+  {t:"Zero-code",c:"Software",d:"Pendekatan membuat software tanpa menulis satu baris kode pun, murni visual.",e:"Dengan platform zero-code, pelaku bisnis bisa buat aplikasi sendiri tanpa bergantung developer."},
+];
+
+const CATS=["Semua","Umum","Internet","Software","Keamanan","Data","AI","Jaringan","Web","Mobile"];
+let selCat="Semua", favs=new Set(), curView="list";
+
+function gc(cat,i){return (CC[cat]||["#f0f0f0","#3c3c43","#8e8e93"])[i]}
+
+function render(){
+  const q=(document.getElementById("q")||{value:""}).value.toLowerCase().trim();
+  let items=[...D];
+  if(curView==="fav") items=items.filter(x=>favs.has(x.t));
+  if(selCat!=="Semua") items=items.filter(x=>x.c===selCat);
+  if(q) items=items.filter(x=>x.t.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)||x.c.toLowerCase().includes(q));
+  items.sort((a,b)=>a.t.localeCompare(b.t,"id"));
+
+  const cbar=document.getElementById("cbar");
+  cbar.innerHTML="Menampilkan <b>"+items.length+"</b> dari "+D.length+" istilah"+(curView==="fav"?" · ⭐ Favorit":"");
+
+  const body=document.getElementById("body");
+  body.innerHTML="";
+
+  if(items.length===0){
+    body.innerHTML='<div class="nores"><span class="nores-icon">🔍</span><p>Tidak ada istilah yang cocok.<br>Coba kata kunci lain!</p></div>';
+    return;
+  }
+
+  const grouped={};
+  items.forEach(x=>{const l=x.t[0].toUpperCase();if(!grouped[l])grouped[l]=[];grouped[l].push(x);});
+
+  Object.keys(grouped).sort().forEach(letter=>{
+    const lbl=document.createElement("div");
+    lbl.className="alpha-lbl";
+    lbl.textContent=letter;
+    body.appendChild(lbl);
+    const sc=document.createElement("div");
+    sc.className="section-cards";
+    grouped[letter].forEach(item=>{
+      const el=document.createElement("div");
+      el.className="entry";
+      const dot=document.createElement("div");
+      dot.className="dot";
+      dot.style.background=gc(item.c,2);
+      const main=document.createElement("div");
+      main.className="emain";
+      const term=document.createElement("div");
+      term.className="eterm";
+      if(q&&item.t.toLowerCase().includes(q)){
+        const idx=item.t.toLowerCase().indexOf(q);
+        term.innerHTML=item.t.slice(0,idx)+'<mark>'+item.t.slice(idx,idx+q.length)+'</mark>'+item.t.slice(idx+q.length);
+      } else term.textContent=item.t;
+      const prev=document.createElement("div");
+      prev.className="eprev";
+      prev.textContent=item.d;
+      main.appendChild(term);main.appendChild(prev);
+      const badge=document.createElement("span");
+      badge.className="ebadge";
+      badge.style.cssText="background:"+gc(item.c,0)+";color:"+gc(item.c,1);
+      badge.textContent=item.c;
+      const arr=document.createElement("span");
+      arr.className="earr";arr.textContent="›";
+      el.appendChild(dot);el.appendChild(main);el.appendChild(badge);el.appendChild(arr);
+      el.onclick=()=>openEntry(item);
+      sc.appendChild(el);
+    });
+    body.appendChild(sc);
+  });
+}
+
+function openEntry(item){
+  const ol=document.getElementById("overlay");
+  ol.innerHTML="";
+  ol.style.display="flex";
+  const bd=document.createElement("div");
+  bd.className="sheet";
+  const handle=document.createElement("div");
+  handle.className="sheet-handle";
+  const head=document.createElement("div");
+  head.className="sheet-head";
+  const closeBtn=document.createElement("button");
+  closeBtn.className="sheet-close";
+  closeBtn.textContent="Tutup";
+  closeBtn.onclick=()=>{ol.style.display="none";ol.innerHTML=""};
+  const term=document.createElement("div");
+  term.className="sheet-term";
+  term.textContent=item.t;
+  const catB=document.createElement("span");
+  catB.className="sheet-cat";
+  catB.style.cssText="background:"+gc(item.c,0)+";color:"+gc(item.c,1);
+  catB.textContent=item.c;
+  head.appendChild(closeBtn);head.appendChild(term);head.appendChild(catB);
+  const mb=document.createElement("div");
+  mb.className="sheet-body";
+  const def=document.createElement("div");
+  def.className="sheet-def";
+  def.textContent=item.d;
+  const exLbl=document.createElement("div");
+  exLbl.className="sheet-ex-lbl";
+  exLbl.textContent="💡 CONTOH NYATA";
+  const ex=document.createElement("div");
+  ex.className="sheet-ex";
+  ex.textContent=item.e;
+  const favBtn=document.createElement("button");
+  favBtn.className="fav-btn"+(favs.has(item.t)?" active":"");
+  favBtn.textContent=favs.has(item.t)?"⭐ Hapus dari Favorit":"☆ Simpan ke Favorit";
+  favBtn.onclick=()=>{
+    if(favs.has(item.t))favs.delete(item.t);else favs.add(item.t);
+    openEntry(item);
+  };
+  mb.appendChild(def);mb.appendChild(exLbl);mb.appendChild(ex);mb.appendChild(favBtn);
+  bd.appendChild(handle);bd.appendChild(head);bd.appendChild(mb);
+  ol.appendChild(bd);
+  ol.onclick=(e)=>{if(e.target===ol){ol.style.display="none";ol.innerHTML=""}};
+}
+
+function doRandom(){
+  const item=D[Math.floor(Math.random()*D.length)];
+  selCat="Semua";curView="list";
+  document.getElementById("q").value="";
+  renderCats();render();
+  setTimeout(()=>openEntry(item),80);
+}
+
+function setView(v){
+  curView=v;
+  document.querySelectorAll(".bbt").forEach(b=>b.classList.remove("on"));
+  if(v==="list")document.getElementById("bb-list").classList.add("on");
+  else if(v==="fav")document.getElementById("bb-fav").classList.add("on");
+  render();
+}
+
+function renderCats(){
+  const row=document.getElementById("cats");
+  row.innerHTML="";
+  CATS.forEach(c=>{
+    const ch=document.createElement("button");
+    ch.className="chip"+(selCat===c?" on":"");
+    ch.textContent=c+(c==="Semua"?" ("+D.length+")":"");
+    ch.onclick=()=>{selCat=c;renderCats();render();};
+    row.appendChild(ch);
+  });
+}
+
+renderCats();render();
+</script>
+</body>
+</html>
